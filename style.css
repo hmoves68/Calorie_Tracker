@@ -68,9 +68,19 @@ body {
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
     margin: 25px 0;
+}
+
+.card-note {
+    margin: 8px 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.card-highlight {
+    border: 2px solid #236b45;
 }
 
 .card {

@@ -175,18 +175,29 @@ function addExercise(event) {
 
     const name = document.getElementById("exerciseName").value.trim();
     const duration = Number(document.getElementById("duration").value);
+    const caloriesBurned = Math.round(Number(document.getElementById("caloriesBurned").value));
 
     if (!name || !Number.isFinite(duration) || duration < 1) {
         alert("Please enter a valid exercise and duration.");
         return;
     }
 
+    if (!Number.isFinite(caloriesBurned) || caloriesBurned < 0 || caloriesBurned > 5000) {
+        alert("Please enter calories burned between 0 and 5000 kcal.");
+        return;
+    }
+
     const exercises = getEntries("exercise");
-    exercises.push({ id: createId(), date: todayString(), name, duration });
+    exercises.push({ id: createId(), date: todayString(), name, duration, caloriesBurned });
     saveEntries("exercise", exercises);
 
     event.target.reset();
     renderExerciseLog();
+}
+
+function burnedCalories(item) {
+    const value = Number(item.caloriesBurned);
+    return Number.isFinite(value) && value > 0 ? value : 0;
 }
 
 function deleteExercise(id) {
@@ -207,6 +218,7 @@ function renderExerciseLog() {
             <td>${escapeHTML(item.date)}</td>
             <td>${escapeHTML(item.name)}</td>
             <td>${escapeHTML(item.duration)} min</td>
+            <td>${escapeHTML(burnedCalories(item))} kcal</td>
             <td><button class="delete-btn" data-id="${escapeHTML(item.id)}">Delete</button></td>
         </tr>`
         )
@@ -235,12 +247,17 @@ function renderDashboard() {
 
     const totalCalories = todaysFood.reduce((sum, item) => sum + Number(item.calories || 0), 0);
     const totalMinutes = todaysExercise.reduce((sum, item) => sum + Number(item.duration || 0), 0);
+    const totalBurned = todaysExercise.reduce((sum, item) => sum + burnedCalories(item), 0);
+    const netCalories = totalCalories - totalBurned;
 
     document.getElementById("foodCount").textContent = todaysFood.length;
     document.getElementById("totalCalories").textContent = `${totalCalories} kcal`;
-    document.getElementById("totalExercise").textContent = `${totalMinutes} min`;
+    document.getElementById("totalBurned").textContent = `${totalBurned} kcal`;
+    document.getElementById("totalExercise").textContent = `${totalMinutes} min of exercise`;
+    document.getElementById("netCalories").textContent = `${netCalories} kcal`;
+    document.getElementById("netBreakdown").textContent = `${totalCalories} eaten - ${totalBurned} burned`;
 
-    renderCalorieGoal(totalCalories);
+    renderCalorieGoal(netCalories);
 
     const recentFood = document.getElementById("recentFood");
     if (todaysFood.length) {
@@ -253,7 +270,7 @@ function renderDashboard() {
     const latest = exercises.slice(-5).reverse();
     if (latest.length) {
         recentExercise.innerHTML = `<ul class="about-list">${latest
-            .map((item) => `<li>${escapeHTML(item.date)}: ${escapeHTML(item.name)} - ${escapeHTML(item.duration)} min</li>`)
+            .map((item) => `<li>${escapeHTML(item.date)}: ${escapeHTML(item.name)} - ${escapeHTML(item.duration)} min, ${escapeHTML(burnedCalories(item))} kcal</li>`)
             .join("")}</ul>`;
     }
 }
@@ -269,16 +286,16 @@ function getCalorieGoal() {
     return Number.isFinite(goal) && goal > 0 ? goal : DEFAULT_CALORIE_GOAL;
 }
 
-function renderCalorieGoal(totalCalories) {
+function renderCalorieGoal(netCalories) {
     const status = document.getElementById("goalStatus");
     if (!status) return;
 
     const goal = getCalorieGoal();
-    const percent = Math.round((totalCalories / goal) * 100);
-    const difference = goal - totalCalories;
+    const percent = Math.max(0, Math.round((netCalories / goal) * 100));
+    const difference = goal - netCalories;
     const over = difference < 0;
 
-    status.textContent = `${totalCalories} of ${goal} kcal (${percent}%)`;
+    status.textContent = `Net ${netCalories} of ${goal} kcal (${percent}%)`;
 
     const fill = document.getElementById("goalFill");
     fill.style.width = `${Math.min(percent, 100)}%`;

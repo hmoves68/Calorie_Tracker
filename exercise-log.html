@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker - Exercise Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌿 Calorie Tracker</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="add-food.html">Add Food</a>
+    <a href="food-history.html">Food History</a>
+    <a href="exercise-log.html" class="active">Exercise Log</a>
+    <a href="profile.html">Profile</a>
+    <a href="about.html">About</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+    <h1>Exercise Log</h1>
+    <p>Record your physical activities.</p>
+
+    <div class="content-box">
+        <h2>Add Exercise</h2>
+
+        <form onsubmit="addExercise(event)">
+
+            <label for="exerciseName">Exercise Name</label>
+            <input
+                type="text"
+                id="exerciseName"
+                name="exerciseName"
+                placeholder="e.g. Walking, Cycling"
+                required
+            >
+
+            <label for="duration">Duration (Minutes)</label>
+            <input
+                type="number"
+                id="duration"
+                name="duration"
+                placeholder="Enter minutes"
+                min="1"
+                required
+            >
+
+            <button type="submit">Save Exercise</button>
+        </form>
+    </div>
+
+    <div class="content-box">
+        <h2>Exercise History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Exercise</th>
+                    <th>Duration</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="exerciseTable"></tbody>
+        </table>
+
+        <p id="noExercise">No exercise records available.</p>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+
+/* ==============================
+   NUTRITRACK - MAIN STYLE
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #333;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #236b45;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #3b9563;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+.main h1 {
+    color: #236b45;
+    margin-bottom: 15px;
+}
+
+.main p {
+    margin-bottom: 15px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #236b45;
+    font-size: 28px;
+}
+
+/* CONTENT BOX */
+
+.content-box {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.content-box h2 {
+    margin-bottom: 20px;
+    color: #236b45;
+}
+
+/* FORMS */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #236b45;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 12px;
+    margin-top: 15px;
+    background: #236b45;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174c30;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #236b45;
+    color: white;
+}
+
+tr:hover {
+    background: #f1f8f3;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background: #dc3545;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+.delete-btn:hover {
+    background: #a71d2a;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #d8f3df, #f4f8f5);
+}
+
+.auth-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.auth-box h1 {
+    text-align: center;
+    color: #236b45;
+    margin-bottom: 15px;
+}
+
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-box p {
+    text-align: center;
+    margin: 15px 0;
+    color: #666;
+}
+
+.auth-box a {
+    color: #236b45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* PROFILE */
+
+.profile-avatar {
+    text-align: center;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+/* ABOUT */
+
+.about-list {
+    padding-left: 25px;
+    line-height: 2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media screen and (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .content-box {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+}

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker - Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌿 Calorie Tracker</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="add-food.html">Add Food</a>
+    <a href="food-history.html">Food History</a>
+    <a href="exercise-log.html">Exercise Log</a>
+    <a href="profile.html" class="active">Profile</a>
+    <a href="about.html">About</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+    <h1>My Profile</h1>
+    <p>Manage your account information.</p>
+
+    <div class="content-box">
+        <div class="profile-avatar">👤</div>
+
+        <form onsubmit="updateProfile(event)">
+
+          <label for="profileName">Full Name</label>
+<input
+    type="text"
+    id="profileName"
+    name="profileName"
+    placeholder="Enter your name"
+>
+
+<label for="profileEmail">Email Address</label>
+<input
+    type="email"
+    id="profileEmail"
+    name="profileEmail"
+    placeholder="Enter your email"
+>
+            <button type="submit">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

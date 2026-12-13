@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Tracker - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌿  Calorie Tracker</h2>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="add-food.html">Add Food</a>
+    <a href="food-history.html">Food History</a>
+    <a href="exercise-log.html">Exercise Log</a>
+    <a href="profile.html">Profile</a>
+    <a href="about.html">About</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+    <h1>Dashboard</h1>
+    <p>Welcome, <span id="dashboardName">User</span>!</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Food Entries Today</h3>
+            <h2 id="foodCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Energy Recorded</h3>
+            <h2 id="totalCalories">0 kcal</h2>
+        </div>
+
+        <div class="card">
+            <h3>Exercise Minutes</h3>
+            <h2 id="totalExercise">0 min</h2>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <h2>Today's Food</h2>
+        <div id="recentFood">No food entries yet.</div>
+    </div>
+
+    <div class="content-box">
+        <h2>Recent Exercise</h2>
+        <div id="recentExercise">No exercise entries yet.</div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

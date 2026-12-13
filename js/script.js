@@ -240,6 +240,8 @@ function renderDashboard() {
     document.getElementById("totalCalories").textContent = `${totalCalories} kcal`;
     document.getElementById("totalExercise").textContent = `${totalMinutes} min`;
 
+    renderCalorieGoal(totalCalories);
+
     const recentFood = document.getElementById("recentFood");
     if (todaysFood.length) {
         recentFood.innerHTML = `<ul class="about-list">${todaysFood
@@ -254,6 +256,63 @@ function renderDashboard() {
             .map((item) => `<li>${escapeHTML(item.date)}: ${escapeHTML(item.name)} - ${escapeHTML(item.duration)} min</li>`)
             .join("")}</ul>`;
     }
+}
+
+/* CALORIE GOAL */
+
+const DEFAULT_CALORIE_GOAL = 2000;
+const MIN_CALORIE_GOAL = 500;
+const MAX_CALORIE_GOAL = 10000;
+
+function getCalorieGoal() {
+    const goal = Number(getCurrentUser()?.calorieGoal);
+    return Number.isFinite(goal) && goal > 0 ? goal : DEFAULT_CALORIE_GOAL;
+}
+
+function renderCalorieGoal(totalCalories) {
+    const status = document.getElementById("goalStatus");
+    if (!status) return;
+
+    const goal = getCalorieGoal();
+    const percent = Math.round((totalCalories / goal) * 100);
+    const difference = goal - totalCalories;
+    const over = difference < 0;
+
+    status.textContent = `${totalCalories} of ${goal} kcal (${percent}%)`;
+
+    const fill = document.getElementById("goalFill");
+    fill.style.width = `${Math.min(percent, 100)}%`;
+    fill.classList.toggle("over", over);
+
+    const progress = document.getElementById("goalProgress");
+    progress.setAttribute("aria-valuenow", String(Math.min(percent, 100)));
+    progress.setAttribute("aria-valuetext", status.textContent);
+
+    const remaining = document.getElementById("goalRemaining");
+    remaining.textContent = over
+        ? `${Math.abs(difference)} kcal over your goal`
+        : `${difference} kcal remaining`;
+    remaining.classList.toggle("over", over);
+
+    const input = document.getElementById("calorieGoal");
+    if (document.activeElement !== input) input.value = goal;
+}
+
+function saveCalorieGoal(event) {
+    event.preventDefault();
+
+    const user = getCurrentUser();
+    if (!user) return logout();
+
+    const goal = Math.round(Number(document.getElementById("calorieGoal").value));
+    if (!Number.isFinite(goal) || goal < MIN_CALORIE_GOAL || goal > MAX_CALORIE_GOAL) {
+        alert(`Please enter a goal between ${MIN_CALORIE_GOAL} and ${MAX_CALORIE_GOAL} kcal.`);
+        return;
+    }
+
+    saveUsers(getUsers().map((u) => (u.email === user.email ? { ...u, calorieGoal: goal } : u)));
+    document.getElementById("calorieGoal").blur();
+    renderDashboard();
 }
 
 /* PROFILE */

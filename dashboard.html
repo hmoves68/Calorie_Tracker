@@ -42,6 +42,27 @@
         </div>
     </div>
 
+    <section class="content-box goal-box" aria-labelledby="goalHeading">
+        <div class="goal-header">
+            <h2 id="goalHeading">Daily Calorie Goal</h2>
+            <p class="goal-status" id="goalStatus">0 of 2000 kcal</p>
+        </div>
+
+        <div class="goal-track" role="progressbar" id="goalProgress"
+             aria-labelledby="goalHeading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="goal-fill" id="goalFill"></div>
+        </div>
+        <p class="goal-remaining" id="goalRemaining">2000 kcal remaining</p>
+
+        <form class="goal-form" id="goalForm" onsubmit="saveCalorieGoal(event)">
+            <label for="calorieGoal">Set your daily goal (kcal)</label>
+            <div class="goal-form-row">
+                <input type="number" id="calorieGoal" min="500" max="10000" step="10" required>
+                <button type="submit">Save Goal</button>
+            </div>
+        </form>
+    </section>
+
     <div class="content-box">
         <h2>Today's Food</h2>
         <div id="recentFood">No food entries yet.</div>

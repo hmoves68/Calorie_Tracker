@@ -105,6 +105,80 @@ body {
     color: #236b45;
 }
 
+/* CALORIE GOAL */
+
+.goal-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.goal-box .goal-header h2 {
+    margin-bottom: 0;
+}
+
+.main .goal-status {
+    margin-bottom: 0;
+    font-weight: bold;
+    color: #333;
+}
+
+.goal-track {
+    height: 14px;
+    background: #e6efe9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.goal-fill {
+    height: 100%;
+    width: 0;
+    background: #236b45;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.goal-fill.over {
+    background: #c0392b;
+}
+
+.main .goal-remaining {
+    margin: 10px 0 0;
+    color: #555;
+}
+
+.main .goal-remaining.over {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.goal-form {
+    margin-top: 20px;
+}
+
+.goal-form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.goal-form-row input {
+    flex: 1;
+}
+
+.goal-form-row button {
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .goal-form-row {
+        flex-direction: column;
+    }
+}
+
 /* FORMS */
 
 form {
